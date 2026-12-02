@@ -12,8 +12,8 @@
 <script src="contact-search.js" defer></script>
 </head>
 <body>
-<header><div class="shell top"><a class="logo" href="#inicio"><span class="mark" aria-hidden="true">◈</span> Frame<span>Lab</span></a><div class="preferences"><a class="about-link" href="index.html">Sobre o projeto</a><button type="button" id="theme-toggle">Tema claro</button><button id="login-open" type="button" aria-haspopup="dialog">Entrar</button><button id="login-out" type="button" hidden>Sair</button></div></div></header>
-<main class="shell" id="conteudo">
+<header><div class="shell top"><a class="logo" href="#inicio"><span class="mark" aria-hidden="true">◈</span> Frame<span>Lab</span></a><div class="preferences"><a class="about-link" href="index.html">Sobre o projeto</a><button type="button" id="theme-toggle">Tema claro</button><button id="login-out" type="button" hidden>Sair</button></div></div></header>
+<main class="shell" id="conteudo" hidden>
 <div class="tool-tabs" role="tablist" aria-label="Ferramentas do FrameLab">
 <button id="tab-inicio" role="tab" aria-controls="inicio" aria-selected="true" type="button">Início</button>
 <button id="tab-fps" role="tab" aria-controls="fps" aria-selected="false" tabindex="-1" type="button">Jogos e FPS</button>
@@ -153,7 +153,7 @@
 <button type="button" id="privacy-toggle" aria-haspopup="dialog" aria-controls="privacy-panel">Privacidade e cookies</button>
 </footer>
 </main>
-<button type="button" id="a11y-toggle" aria-haspopup="dialog" aria-controls="a11y-panel" aria-expanded="false">Acessibilidade</button>
+<button hidden type="button" id="a11y-toggle" aria-haspopup="dialog" aria-controls="a11y-panel" aria-expanded="false">Acessibilidade</button>
 <dialog id="a11y-panel" class="panel" aria-labelledby="a11y-title">
 <div class="a11y-heading"><h2 id="a11y-title">Acessibilidade</h2><form method="dialog"><button aria-label="Fechar acessibilidade" autofocus>×</button></form></div>
 <div class="a11y-options">
@@ -183,7 +183,7 @@
 <dialog id="secret-dialog" class="panel" aria-labelledby="secret-title">
 <div class="a11y-heading"><h2 id="secret-title">Terminal FrameLab</h2><form method="dialog"><button aria-label="Fechar terminal">×</button></form></div>
 <form id="secret-form" class="link-form">
-<label>Código<input id="secret-code" type="text" maxlength="16" autocomplete="off" required autofocus></label>
+<label>Código<input id="secret-code" type="text" maxlength="16" autocomplete="off" required></label>
 <button type="submit">Ativar</button>
 <p role="status" id="secret-status"></p>
 </form></dialog>
@@ -202,14 +202,14 @@
 </div>
 </dialog>
 <script src="secret.js" defer></script>
-<dialog id="login-dialog" class="panel" aria-labelledby="login-title">
-<div class="a11y-heading"><h2 id="login-title">Entrar no FrameLab</h2><form method="dialog"><button aria-label="Fechar login">×</button></form></div>
+<main id="login-dialog" class="panel" aria-labelledby="login-title">
+<h1 id="login-title">Entre no FrameLab</h1>
 <p class="hint">Login demonstrativo. Use um e-mail de exemplo e uma senha fictícia com pelo menos 6 caracteres.</p>
 <form id="login-form" class="link-form">
-<label>E-mail<input id="login-email" type="email" placeholder="aluno@exemplo.com" autocomplete="off" required autofocus></label>
+<label>E-mail<input id="login-email" type="email" placeholder="aluno@exemplo.com" autocomplete="off" required></label>
 <label>Senha<input id="login-password" type="password" minlength="6" autocomplete="off" required></label>
 <button id="login-visibility" type="button" aria-pressed="false">Mostrar senha</button>
 <button type="submit">Entrar na demonstração</button>
-</form></dialog>
+</form><p class="login-back"><a href="index.html">← Voltar à apresentação</a></p></main>
 <script src="login.js" defer></script>
 </body></html>

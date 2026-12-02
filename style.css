@@ -87,8 +87,6 @@ footer{padding-bottom:76px}
 @media(max-width:620px){.guide-slide{grid-template-columns:1fr}}
 
 @media (hover:hover) and (pointer:fine) and (forced-colors:none){
-  :root:not(.high-contrast) body{cursor:url("cursor-framelab.png") 3 2,auto}
-  :root:not(.high-contrast) :is(a,button,select,summary,.service,input[type="checkbox"],#a11y-panel label:has(input)):not(:disabled){cursor:url("cursor-acao.png") 12 12,pointer}
   :root:not(.high-contrast) input:is([type="text"],[type="number"],[type="url"],:not([type])){cursor:text}
   :root:not(.high-contrast) :disabled{cursor:not-allowed}
 }
@@ -189,3 +187,18 @@ footer{padding-bottom:76px}
 #app-search-count{margin-top:8px}
 #contact-form textarea{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;resize:vertical}
 #contact-preview{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--border);padding-top:12px}
+
+.presentation-hero{position:relative;overflow:hidden;min-height:460px;background:radial-gradient(ellipse at 78% 20%,#243467,transparent 70%),#11152b;border-color:#3b4f83}
+.presentation-hero h1{line-height:.98;letter-spacing:-.065em}
+.presentation-hero h1 em{color:#8bdbff}
+.presentation-hero img{box-shadow:0 20px 45px #060a1980;border:1px solid #617bc1}
+.presentation-cta{background:#9fdefd;color:#111c35}
+.home-secondary{display:inline-block;margin:12px 0 0 12px;color:#d5dcff}
+.presentation-details .panel{border-top:3px solid #638fff}
+#login-dialog{margin:clamp(28px,8vh,88px) auto;width:min(460px,calc(100% - 32px))}
+#login-title{font-size:clamp(28px,5vw,42px);margin-bottom:12px}
+.login-back{margin:18px 0 0}
+@media (hover:hover) and (pointer:fine){
+  :is(a,button,select,summary,.service,input[type="checkbox"]):not(:disabled){cursor:pointer}
+  :is(input:not([type="checkbox"]),textarea){cursor:text}
+}

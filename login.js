@@ -1,10 +1,9 @@
 const demoLogin = get('login-dialog');
 const demoForm = get('login-form');
 const demoPassword = get('login-password');
-const loginOpen = get('login-open');
 const loginOut = get('login-out');
-const loginStatus = get('login-status');
 const loginVisibility = get('login-visibility');
+const workspace = get('conteudo');
 
 function setPasswordVisibility(visible) {
   demoPassword.type = visible ? 'text' : 'password';
@@ -12,26 +11,20 @@ function setPasswordVisibility(visible) {
   loginVisibility.setAttribute('aria-pressed', String(visible));
 }
 
-loginOpen.addEventListener('click', () => demoLogin.showModal());
 loginVisibility.addEventListener('click', () => setPasswordVisibility(demoPassword.type === 'password'));
-demoLogin.addEventListener('close', () => {
-  demoForm.reset();
-  setPasswordVisibility(false);
-  (loginOpen.hidden ? loginOut : loginOpen).focus();
-});
 demoForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!demoForm.reportValidity()) return;
-  loginOpen.hidden = true;
+  demoForm.reset();
+  setPasswordVisibility(false);
+  demoLogin.hidden = true;
+  workspace.hidden = false;
   loginOut.hidden = false;
-  activateTab(get('tab-inicio'));
-  loginStatus.hidden = false;
-  loginStatus.textContent = 'Você entrou no modo de demonstração.';
-  demoLogin.close();
+  get('a11y-toggle').hidden = false;
+  const activeTab = document.querySelector('[role="tab"][aria-selected="true"]');
+  activeTab.focus();
 });
+
 loginOut.addEventListener('click', () => {
-  loginOut.hidden = true;
-  loginOpen.hidden = false;
-  loginStatus.hidden = true;
-  loginOpen.focus();
+  location.replace('app.html');
 });

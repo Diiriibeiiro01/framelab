@@ -4,14 +4,14 @@ Projeto acadêmico de Mateus Vinicius Ribeiro Leite. O FrameLab ajuda a estimar 
 
 ## Como abrir
 
-Abra `index.html` no navegador para ver a apresentação do projeto. Use **Acessar o FrameLab** para abrir `app.html`, onde ficam as abas e o login. O projeto usa HTML, CSS e JavaScript e roda sem dependências de instalação.
+Abra `index.html` no navegador para ver a apresentação do projeto. Use **Entrar no FrameLab** para abrir `app.html`, onde ficam as abas e o login. O projeto usa HTML, CSS e JavaScript e roda sem dependências de instalação.
 
 Para publicar no GitHub Pages, coloque o conteúdo desta pasta na raiz do repositório. Nas configurações de **Pages**, selecione **Deploy from a branch**, a branch **main** e a pasta **/ (root)**.
 
 ## O que demonstrar
 
-1. Abra a página de apresentação e clique em **Acessar o FrameLab**. Na aba **Início**, use um dos atalhos para chegar a uma ferramenta.
-2. Clique em **Entrar**. Use `aluno@exemplo.com` e uma senha fictícia como `teste123`. A demonstração valida os campos e permite sair. E-mail e senha não são armazenados nem enviados.
+1. Abra a página de apresentação e clique em **Entrar no FrameLab**. Na aba **Início**, use um dos atalhos para chegar a uma ferramenta.
+2. Na tela de login, use `aluno@exemplo.com` e uma senha fictícia como `teste123`. A demonstração valida os campos e permite sair. E-mail e senha não são armazenados nem enviados.
 3. Em **Jogos e FPS**, escolha o hardware e compare resoluções. Em **Upgrades**, simule a troca de CPU ou GPU no mesmo cenário.
 4. Em **Orçamento**, selecione os serviços e veja a faixa estimada. O próprio site informa a data e as fontes de referência.
 5. Abra **Acessibilidade** para testar alto contraste, texto maior e redução de movimento.
@@ -57,3 +57,5 @@ Cada pasta contém uma cópia executável da versão correspondente. No site pub
 ## Uso de IA
 
 Usei IA como apoio na criação da interface, na geração das imagens dos guias e na edição do código. A tabela de arquivos e o roteiro acima mostram como demonstrar e explicar cada parte.
+
+A área de ferramentas exige login demonstrativo. A sessão fica na memória da aba e é encerrada ao sair ou recarregar. O protótipo não autentica contas reais.

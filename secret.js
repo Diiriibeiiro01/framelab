@@ -35,7 +35,7 @@ get('secret-trigger').addEventListener('click', () => {
   secretDialog.showModal();
 });
 document.addEventListener('keydown', event => {
-  if (!secretTab.hidden || event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+  if (get('conteudo').hidden || !secretTab.hidden || event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
       !/^[a-z]$/i.test(event.key) || document.querySelector('dialog[open]') ||
       (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable]'))) {
     typedCode = '';
