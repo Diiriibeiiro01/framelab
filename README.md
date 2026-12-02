@@ -10,13 +10,10 @@ Para publicar no GitHub Pages, coloque o conteúdo desta pasta na raiz do reposi
 
 ## O que demonstrar
 
-Para apresentar com o código aberto, siga o [roteiro de cinco minutos](APRESENTACAO.md).
-
-1. Abra o site e faça o login demonstrativo com `aluno@exemplo.com` e a senha fictícia `teste123`.
-2. Na apresentação, clique em **Abrir ferramentas**. A aba **Início** reúne os atalhos para as simulações.
-3. Em **Jogos e FPS**, escolha o hardware e compare resoluções. Em **Upgrades**, simule a troca de CPU ou GPU no mesmo cenário.
-4. Em **Orçamento**, selecione os serviços e veja a faixa estimada. O próprio site informa a data e as fontes de referência.
-5. Abra **Acessibilidade** para testar alto contraste, texto maior e redução de movimento.
+1. Na apresentação, clique em **Abrir ferramentas**. A aba **Início** reúne os atalhos para as simulações.
+2. Em **Jogos e FPS**, escolha o hardware e compare resoluções. Em **Upgrades**, simule a troca de CPU ou GPU no mesmo cenário.
+3. Em **Orçamento**, selecione os serviços e veja a faixa estimada. O próprio site informa a data e as fontes de referência.
+4. Abra **Acessibilidade** para testar alto contraste, texto maior e redução de movimento.
 
 ## Como funciona
 
