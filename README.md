@@ -1,56 +1,56 @@
 # FrameLab
 
-Projeto acadêmico de Mateus Vinicius Ribeiro Leite. O FrameLab ajuda a estimar o desempenho de um PC em jogos, comparar upgrades e planejar gastos com manutenção.
+O FrameLab é uma aplicação web para quem quer avaliar o desempenho de um PC antes de trocar peças ou contratar manutenção. O projeto reúne estimativas de FPS por jogo, comparação de configurações e orçamentos de serviços com valores de referência de Brasília, DF.
 
-## Como abrir
+**[Acessar o FrameLab](https://diiriibeiiro01.github.io/framelab/)** · [Histórico de versões](versoes/)
 
-Abra `index.html` para fazer o login demonstrativo. Depois, veja a apresentação e use **Abrir ferramentas** para abrir as abas em `app.html`. O projeto usa HTML, CSS e JavaScript e roda sem dependências de instalação.
+## Funcionalidades
 
-Para publicar no GitHub Pages, coloque o conteúdo desta pasta na raiz do repositório. Nas configurações de **Pages**, selecione **Deploy from a branch**, a branch **main** e a pasta **/ (root)**.
-
-## O que demonstrar
-
-1. Na apresentação, clique em **Abrir ferramentas**. A aba **Início** reúne os atalhos para as simulações.
-2. Em **Jogos e FPS**, escolha o hardware e compare resoluções. Em **Upgrades**, simule a troca de CPU ou GPU no mesmo cenário.
-3. Em **Orçamento**, selecione os serviços e veja a faixa estimada. O próprio site informa a data e as fontes de referência.
-4. Abra **Acessibilidade** para testar alto contraste, texto maior e redução de movimento.
-
-## Como funciona
-
-| Arquivo | Responsabilidade |
+| Área | Recursos |
 | --- | --- |
-| `index.html` | Tela de login e apresentação do projeto |
-| `app.html` | Ferramentas, formulários, abas e rodapé |
-| `style.css` | Layout responsivo, temas, cursor e animações |
-| `design.css` | Identidade visual atual e ajustes de layout para celular |
-| `app.js` | Estimativa de FPS, comparação de upgrades e soma do orçamento |
-| `interface.js` | Navegação, preferências, acessibilidade e comparação de tempos em aplicativos |
-| `guides.js` | Carrossel e links pessoais |
-| `contact-search.js` | Pesquisa de aplicativos e prévia de mensagem para baixar |
-| `login.js` | Formulário de demonstração, visibilidade da senha e estado temporário de entrada |
-| `privacy.js` | Aviso de privacidade e exclusão de preferências e links locais |
-| `secret.js` | Sequência de teclas e animação do Modo Secreto |
+| Jogos e FPS | Estimativa por processador, placa de vídeo, memória e qualidade gráfica, com comparação entre 1080p, 1440p e 2160p. |
+| Upgrades | Comparação do FPS antes e depois da troca de CPU ou GPU, incluindo a diferença percentual e a relação com a taxa de atualização do monitor. |
+| Aplicativos | Catálogo pesquisável de programas e comparação de tempos de execução informados para uma mesma tarefa. |
+| Orçamento | Seleção de serviços de manutenção e cálculo do total a partir dos preços de referência. |
+| Guias e links | Guias ilustrados de hardware, páginas oficiais de download e atalhos pessoais salvos no navegador. |
+| Contato | Composição de uma mensagem com prévia e opção de download em texto. |
 
-O FPS é uma estimativa baseada no menor limite calculado entre CPU e GPU, com ajustes de resolução, qualidade gráfica e RAM. Em Aplicativos, o comparador calcula a diferença entre tempos medidos pelo usuário. O orçamento soma os valores de referência dos serviços selecionados.
+A interface se adapta a telas de computador e celular. O painel de acessibilidade reúne alto contraste, ampliação e espaçamento do texto, destaque de foco, redução de movimento e leitura da aba atual.
+
+## Modelo de estimativa
+
+Cada jogo possui valores de referência para CPU e GPU. O simulador pondera esses valores pelas peças selecionadas, aplica os fatores de resolução e qualidade ao limite da GPU e escolhe o menor dos dois limites. Após o ajuste de memória, a interface exibe uma faixa de 12% abaixo e acima do valor central. Os resultados representam uma simulação baseada nas tabelas do projeto.
+
+Por exemplo, para **Valorant em 1080p**, na qualidade média, com **Core i5-12400F, RTX 3080 e 32 GB de RAM**, o modelo calcula limites de 235 FPS para a CPU e 480 FPS para a GPU. A CPU determina o valor central de **235 FPS**, e a faixa exibida vai de **207 a 263 FPS**.
+
+## Execução e dados locais
+
+O projeto utiliza HTML, CSS e JavaScript e é publicado no GitHub Pages. Para execução local, basta abrir `index.html` na raiz do repositório. A aplicação roda diretamente no navegador, sem instalação de pacotes ou etapa de compilação.
+
+O login é demonstrativo. O formulário valida os campos no navegador e grava em `sessionStorage` apenas um marcador de sessão. O e-mail e a senha ficam fora do armazenamento. As preferências visuais e os links pessoais usam `localStorage` e podem ser apagados no painel **Privacidade e cookies**.
+
+## Organização do código
+
+| Arquivos | Responsabilidade |
+| --- | --- |
+| [index.html](index.html) e [login.js](login.js) | Tela de entrada, sessão demonstrativa e apresentação do projeto. |
+| [app.html](app.html) e [interface.js](interface.js) | Estrutura das ferramentas, navegação por abas, acessibilidade e comparação de tempos em aplicativos. |
+| [style.css](style.css) e [design.css](design.css) | Componentes, temas, tipografia e adaptação do layout ao tamanho da tela. |
+| [app.js](app.js) | Tabelas de hardware e serviços, cálculo de FPS, comparação de upgrades e orçamento. |
+| [guides.js](guides.js) e [contact-search.js](contact-search.js) | Carrossel de guias, links pessoais, busca de aplicativos e prévia de contato. |
+| [privacy.js](privacy.js) e [secret.js](secret.js) | Preferências de privacidade e ativação do modo secreto. |
 
 ## Evolução do projeto
 
-Cada pasta contém uma cópia executável da versão correspondente. No site publicado, abra o caminho terminado em `index.html`. Para testar localmente, baixe o repositório e abra o arquivo dentro da pasta da versão.
+As treze versões anteriores estão preservadas na pasta [versoes](versoes/). Cada uma contém seu próprio `index.html`.
 
-| Etapa | Versão | O que entrou |
-| --- | --- | --- |
-| 01 | [Primeira versao](versoes/01-primeira-versao/index.html) | Calculadora de FPS e orçamento de serviços |
-| 02 | [Comparacao resolucoes](versoes/02-comparacao-resolucoes/index.html) | Comparação de FPS por resolução e detalhamento do orçamento |
-| 03 | [Upgrades](versoes/03-upgrades/index.html) | Comparador de CPU e GPU com meta de FPS do monitor |
-| 04 | [Abas e temas](versoes/04-abas-e-temas/index.html) | Abas, comparação de aplicativos, temas e acessibilidade |
-| 05 | [Acessibilidade](versoes/05-acessibilidade/index.html) | Painel flutuante de acessibilidade e leitura em voz alta |
-| 06 | [Guias e links](versoes/06-guias-e-links/index.html) | Carrossel de guias e catálogo de links |
-| 07 | [Paleta e cursor](versoes/07-paleta-e-cursor/index.html) | Paleta azul e violeta e cursor personalizado |
-| 08 | [Privacidade](versoes/08-privacidade/index.html) | Rodapé com autoria e painel de privacidade |
-| 09 | [Modo secreto](versoes/09-modo-secreto/index.html) | Catálogo de aplicativos e primeira versão do Modo Secreto |
-| 10 | [Tema terminal](versoes/10-tema-terminal/index.html) | Tema de terminal na aba secreta |
-| 11 | [Animacao terminal](versoes/11-animacao-terminal/index.html) | Animação de entrada do terminal |
-| 12 | [Terminal tela inteira](versoes/12-terminal-tela-inteira/index.html) | Entrada em tela inteira com o código CRACK |
-| 13 | [Início e login](versoes/13-home-e-login/index.html) | Aba Início e login demonstrativo |
-| Entrega | [Versão atual](index.html) | Página de apresentação, pesquisa de aplicativos e formulário demonstrativo de contato |
+| Versões | Principais mudanças |
+| --- | --- |
+| [01](versoes/01-primeira-versao/) · [02](versoes/02-comparacao-resolucoes/) · [03](versoes/03-upgrades/) | Calculadora de FPS e orçamento iniciais, comparação entre resoluções e simulação de upgrades. |
+| [04](versoes/04-abas-e-temas/) · [05](versoes/05-acessibilidade/) · [06](versoes/06-guias-e-links/) | Navegação por abas, temas, painel de acessibilidade, guias e catálogo de links. |
+| [07](versoes/07-paleta-e-cursor/) · [08](versoes/08-privacidade/) | Personalização da interface e controles de privacidade. |
+| [09](versoes/09-modo-secreto/) · [10](versoes/10-tema-terminal/) · [11](versoes/11-animacao-terminal/) · [12](versoes/12-terminal-tela-inteira/) | Introdução do modo secreto e evolução do terminal até a animação em tela cheia. |
+| [13](versoes/13-home-e-login/) | Introdução da aba Início e do login demonstrativo. |
+| [Atual](https://diiriibeiiro01.github.io/framelab/) | Login como primeira tela, apresentação do projeto, pesquisa de aplicativos, formulário de contato e revisão visual das ferramentas. |
 
+**Autor:** Mateus Vinicius Ribeiro Leite · Engenharia de Software, CEUB.
