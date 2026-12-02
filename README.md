@@ -4,6 +4,10 @@ O FrameLab é uma aplicação web para quem quer avaliar o desempenho de um PC a
 
 **[Acessar o FrameLab](https://diiriibeiiro01.github.io/framelab/)** · [Histórico de versões](versoes/)
 
+| Jogos e FPS | Upgrades | Manutenção |
+| :---: | :---: | :---: |
+| [<img src="./guia-fps.webp" width="180" alt="PC exibindo um jogo de corrida">](./guia-fps.webp?raw=true) | [<img src="./guia-upgrade.webp" width="180" alt="Placa de vídeo e processador em uma bancada">](./guia-upgrade.webp?raw=true) | [<img src="./guia-servicos.webp" width="180" alt="Limpeza de um gabinete aberto com pincel">](./guia-servicos.webp?raw=true) |
+
 ## Funcionalidades
 
 | Área | Recursos |
