@@ -5,7 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Conheça o FrameLab, projeto acadêmico sobre desempenho, upgrades e manutenção de PCs.">
 <title>Conheça o FrameLab</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=login-3">
+<style>
+/* A entrada ocupa a área disponível e permite rolar em telas baixas. */
+.presentation:has(#login-dialog:not([hidden])) {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: linear-gradient(110deg, #090e20eb, #121832dd), url("guia-fps.webp") center / cover;
+}
+#login-dialog {
+  align-self: center;
+  width: min(430px, calc(100% - 32px));
+  max-height: none;
+  margin: 24px auto;
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 18px 60px #03071566;
+}
+#login-title { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; }
+#login-dialog .hint { font-size: 15px; margin-bottom: 20px; }
+#login-form input { min-height: 44px; }
+#login-visibility { margin-top: 6px; padding: 8px 0; border: 0; color: var(--accent); }
+#login-form button[type="submit"] { justify-content: center; min-height: 46px; margin-top: 14px; }
+#demo-session-error:empty { display: none; }
+</style>
 </head>
 <body class="presentation">
 <header><div class="shell top"><a class="logo" href="index.html"><span class="mark" aria-hidden="true">◈</span> Frame<span>Lab</span></a></div></header>
