@@ -57,8 +57,3 @@ Cada pasta contém uma cópia executável da versão correspondente. No site pub
 | 13 | [Início e login](versoes/13-home-e-login/index.html) | Aba Início e login demonstrativo |
 | Entrega | [Versão atual](index.html) | Página de apresentação, pesquisa de aplicativos e formulário demonstrativo de contato |
 
-## Uso de IA
-
-Usei IA como apoio na criação da interface, na geração das imagens dos guias e na edição do código. A tabela de arquivos e o roteiro acima mostram como demonstrar e explicar cada parte.
-
-A área de ferramentas exige login demonstrativo. A sessão demonstrativa usa sessionStorage e termina ao clicar em Sair ou fechar a aba. O protótipo não autentica contas reais.
