@@ -4,7 +4,7 @@ Projeto acadêmico de Mateus Vinicius Ribeiro Leite. O FrameLab ajuda a estimar 
 
 ## Como abrir
 
-Abra `index.html` no navegador para ver a apresentação do projeto. Use **Entrar no FrameLab** para abrir `app.html`, onde ficam as abas e o login. O projeto usa HTML, CSS e JavaScript e roda sem dependências de instalação.
+Abra `index.html` para fazer o login demonstrativo. Depois, veja a apresentação e use **Abrir ferramentas** para abrir as abas em `app.html`. O projeto usa HTML, CSS e JavaScript e roda sem dependências de instalação.
 
 Para publicar no GitHub Pages, coloque o conteúdo desta pasta na raiz do repositório. Nas configurações de **Pages**, selecione **Deploy from a branch**, a branch **main** e a pasta **/ (root)**.
 
@@ -58,4 +58,4 @@ Cada pasta contém uma cópia executável da versão correspondente. No site pub
 
 Usei IA como apoio na criação da interface, na geração das imagens dos guias e na edição do código. A tabela de arquivos e o roteiro acima mostram como demonstrar e explicar cada parte.
 
-A área de ferramentas exige login demonstrativo. A sessão fica na memória da aba e é encerrada ao sair ou recarregar. O protótipo não autentica contas reais.
+A área de ferramentas exige login demonstrativo. A sessão demonstrativa usa sessionStorage e termina ao clicar em Sair ou fechar a aba. O protótipo não autentica contas reais.

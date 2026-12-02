@@ -1,30 +1,66 @@
-const demoLogin = get('login-dialog');
-const demoForm = get('login-form');
-const demoPassword = get('login-password');
-const loginOut = get('login-out');
-const loginVisibility = get('login-visibility');
-const workspace = get('conteudo');
+const sessionKey = 'framelab-demo-session';
+const loginForm = document.getElementById('login-form');
 
-function setPasswordVisibility(visible) {
-  demoPassword.type = visible ? 'text' : 'password';
-  loginVisibility.textContent = visible ? 'Ocultar senha' : 'Mostrar senha';
-  loginVisibility.setAttribute('aria-pressed', String(visible));
+function hasDemoSession() {
+  try {
+    return sessionStorage.getItem(sessionKey) === 'active';
+  } catch {
+    return false;
+  }
 }
 
-loginVisibility.addEventListener('click', () => setPasswordVisibility(demoPassword.type === 'password'));
-demoForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!demoForm.reportValidity()) return;
-  demoForm.reset();
-  setPasswordVisibility(false);
-  demoLogin.hidden = true;
-  workspace.hidden = false;
-  loginOut.hidden = false;
-  get('a11y-toggle').hidden = false;
-  const activeTab = document.querySelector('[role="tab"][aria-selected="true"]');
-  activeTab.focus();
-});
+if (loginForm) {
+  const login = document.getElementById('login-dialog');
+  const home = document.getElementById('project-home');
+  const password = document.getElementById('login-password');
+  const visibility = document.getElementById('login-visibility');
 
-loginOut.addEventListener('click', () => {
-  location.replace('app.html');
-});
+  function syncHome() {
+    const signedIn = hasDemoSession();
+    login.hidden = signedIn;
+    home.hidden = !signedIn;
+  }
+
+  function showPassword(visible) {
+    password.type = visible ? 'text' : 'password';
+    visibility.textContent = visible ? 'Ocultar senha' : 'Mostrar senha';
+    visibility.setAttribute('aria-pressed', String(visible));
+  }
+
+  visibility.addEventListener('click', () => showPassword(password.type === 'password'));
+  loginForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!loginForm.reportValidity()) return;
+    try {
+      sessionStorage.setItem(sessionKey, 'active');
+    } catch {
+      document.getElementById('demo-session-error').textContent = 'Permita o armazenamento de sessão neste navegador para continuar.';
+      return;
+    }
+    loginForm.reset();
+    showPassword(false);
+    syncHome();
+    home.querySelector('.presentation-cta').focus();
+  });
+  window.addEventListener('pageshow', syncHome);
+  syncHome();
+} else {
+  const workspace = document.getElementById('conteudo');
+  const logout = document.getElementById('login-out');
+  const accessibility = document.getElementById('a11y-toggle');
+
+  function syncTools() {
+    const signedIn = hasDemoSession();
+    workspace.hidden = !signedIn;
+    logout.hidden = !signedIn;
+    accessibility.hidden = !signedIn;
+    if (!signedIn) location.replace('index.html');
+  }
+
+  logout.addEventListener('click', () => {
+    sessionStorage.removeItem(sessionKey);
+    syncTools();
+  });
+  window.addEventListener('pageshow', syncTools);
+  syncTools();
+}

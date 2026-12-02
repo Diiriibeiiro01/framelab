@@ -9,13 +9,13 @@
 </head>
 <body class="presentation">
 <header><div class="shell top"><a class="logo" href="index.html"><span class="mark" aria-hidden="true">◈</span> Frame<span>Lab</span></a></div></header>
-<main class="shell">
+<main id="project-home" class="shell" hidden>
 <section class="presentation-hero" aria-labelledby="presentation-title">
 <div>
 <p class="tag">FRAMELAB · PROJETO ACADÊMICO</p>
 <h1 id="presentation-title">O que seu PC<br><em>consegue rodar?</em></h1>
 <p>Escolha seu hardware, estime o FPS em jogos e compare upgrades antes de gastar.</p>
-<a class="presentation-cta" href="app.html">Entrar no FrameLab <span aria-hidden="true">↗</span></a>
+<a class="presentation-cta" href="app.html">Abrir ferramentas <span aria-hidden="true">↗</span></a>
 <a class="home-secondary" href="#details-title">Conhecer o projeto ↓</a>
 </div>
 <img src="guia-fps.webp" alt="Computador gamer com um jogo de corrida na tela">
@@ -31,5 +31,16 @@
 </section>
 <footer>© 2026 Mateus Vinicius Ribeiro Leite · FrameLab</footer>
 </main>
+<main id="login-dialog" class="panel" aria-labelledby="login-title">
+<h1 id="login-title">Entre no FrameLab</h1>
+<p class="hint">Login demonstrativo. Use um e-mail de exemplo e uma senha fictícia com pelo menos 6 caracteres.</p>
+<form id="login-form" class="link-form">
+<label>E-mail<input id="login-email" type="email" placeholder="aluno@exemplo.com" autocomplete="off" required></label>
+<label>Senha<input id="login-password" type="password" minlength="6" autocomplete="off" required></label>
+<button id="login-visibility" type="button" aria-pressed="false">Mostrar senha</button>
+<button type="submit">Entrar na demonstração</button>
+<p id="demo-session-error" role="status"></p>
+</form></main>
+<script src="login.js?v=2" defer></script>
 </body>
 </html>
