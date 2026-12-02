@@ -10,8 +10,10 @@ Para publicar no GitHub Pages, coloque o conteúdo desta pasta na raiz do reposi
 
 ## O que demonstrar
 
-1. Abra a página de apresentação e clique em **Entrar no FrameLab**. Na aba **Início**, use um dos atalhos para chegar a uma ferramenta.
-2. Na tela de login, use `aluno@exemplo.com` e uma senha fictícia como `teste123`. A demonstração valida os campos e permite sair. E-mail e senha não são armazenados nem enviados.
+Para apresentar com o código aberto, siga o [roteiro de cinco minutos](APRESENTACAO.md).
+
+1. Abra o site e faça o login demonstrativo com `aluno@exemplo.com` e a senha fictícia `teste123`.
+2. Na apresentação, clique em **Abrir ferramentas**. A aba **Início** reúne os atalhos para as simulações.
 3. Em **Jogos e FPS**, escolha o hardware e compare resoluções. Em **Upgrades**, simule a troca de CPU ou GPU no mesmo cenário.
 4. Em **Orçamento**, selecione os serviços e veja a faixa estimada. O próprio site informa a data e as fontes de referência.
 5. Abra **Acessibilidade** para testar alto contraste, texto maior e redução de movimento.
@@ -20,9 +22,10 @@ Para publicar no GitHub Pages, coloque o conteúdo desta pasta na raiz do reposi
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| `index.html` | Página de apresentação do projeto |
+| `index.html` | Tela de login e apresentação do projeto |
 | `app.html` | Ferramentas, formulários, abas e rodapé |
 | `style.css` | Layout responsivo, temas, cursor e animações |
+| `design.css` | Identidade visual atual e ajustes de layout para celular |
 | `app.js` | Estimativa de FPS, comparação de upgrades e soma do orçamento |
 | `interface.js` | Navegação, preferências, acessibilidade e comparação de tempos em aplicativos |
 | `guides.js` | Carrossel e links pessoais |
