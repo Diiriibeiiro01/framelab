@@ -1,0 +1,90 @@
+/* Paleta compartilhada pelas telas de entrada, apresentação e ferramentas. */
+:root:not(.terminal-mode):not(.high-contrast) {
+  --bg: #101617; --panel: #192122; --border: #394746; --text: #edf5f1;
+  --muted: #b2c2bd; --accent: #9af1c6; --on-accent: #10291e;
+}
+:root[data-theme="light"]:not(.terminal-mode):not(.high-contrast) {
+  --bg: #f1f5f2; --panel: #fff; --border: #bacbc1; --text: #182b21;
+  --muted: #4d6457; --accent: #146341; --on-accent: white;
+}
+body {font-family: "Inter", "Segoe UI", system-ui, sans-serif; line-height: 1.55;}
+.shell {width: min(1180px, calc(100% - 40px));}
+header {background: var(--panel);}
+.top {min-height: 68px;}
+.logo {display:inline-flex;align-items:center;gap:0;font-size:24px;}
+.logo .mark {display:inline-grid;place-items:center;background:var(--accent);color:var(--on-accent);width:31px;height:31px;border-radius:8px;margin-right:9px;font-size:23px;}
+.panel, dialog.panel {border-radius:16px;}
+.panel {padding:clamp(18px,2.5vw,32px);}
+.panel h3 {font-size:1.18em;letter-spacing:-.025em;}
+a {text-underline-offset: .22em;}
+.tag, .scale, .readout, .upgrade-stats dd, #quote-total, #guide-counter {font-family:ui-monospace,Consolas,monospace;}
+:where(button,.presentation-cta,.hero-actions a) {touch-action:manipulation;}
+button[type="submit"],.presentation-cta,.hero-actions a:first-child {background:var(--accent);color:var(--on-accent);}
+select,.fields input,.link-form input,#contact-form textarea {
+  min-width:0;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px;padding:11px 12px;
+}
+.fields {gap:17px;}
+/* Tela de entrada */
+.presentation:has(#login-dialog:not([hidden])) {min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 60%,#223d35,var(--bg) 74%);}
+#login-dialog {
+  width:min(890px,calc(100% - 32px));max-height:none;margin:28px auto;padding:0;
+  align-self:center;overflow:hidden;box-shadow:0 26px 75px #050b0938;
+}
+#login-dialog:not([hidden]) {display:grid;grid-template-columns:1fr 1.1fr;}
+.entrance-photo {background:linear-gradient(0deg,#0b211d59,transparent 60%),url('guia-fps.webp') 52% center/cover;}
+.entrance-form {padding:clamp(26px,4vw,52px);}
+#login-title {font-size:clamp(29px,3vw,40px);line-height:1.06;}
+.entrance-form .hint {font-size: .96em;margin-bottom:24px;}
+#login-visibility {margin-top:6px;padding:9px 0;background:none;border:0;color:var(--accent);}
+#demo-session-error:empty {display:none;}
+/* A apresentação e o painel usam fotografias do próprio projeto. */
+.presentation-hero,.intro {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;
+  gap:clamp(20px,4vw,54px);padding:clamp(22px,4vw,52px);min-height:0;
+  background:var(--panel);border:1px solid var(--border);border-radius:18px;
+}
+.intro::before {display:none;}
+.presentation-hero img,.workspace-photo {width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:0;border-radius:10px;box-shadow:none;}
+.intro h1,.presentation-hero h1 {font-size:clamp(36px,5vw,69px);line-height:1.02;letter-spacing:-.06em;}
+.presentation-hero h1 em,.home-secondary {color:var(--accent);}
+.presentation-details h2,#inicio>h2 {font-size:clamp(24px,3vw,34px);margin-bottom:18px;}
+.program-cards .panel {border-top:3px solid var(--accent);}
+.program-cards a,.program-links a,.sources a {color:var(--accent);}
+.tool-tabs {gap:4px;padding:5px;border:1px solid var(--border);background:var(--panel);border-radius:12px;margin:22px 0;}
+.tool-tabs button {flex:1 0 auto;justify-content:center;border:0;padding:10px 12px;background:transparent;}
+.tool-tabs button[aria-selected=true] {color:var(--on-accent);}
+.section-title {border-inline-start:4px solid var(--accent);padding:4px 0 4px 16px;margin:32px 0 22px;}
+.section-title h2 {font-size:clamp(28px,4vw,46px);}
+.grid {align-items:start;gap:18px;}
+.result,#contato .grid>.panel:last-child {background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel) 72%);border-top:3px solid var(--accent);}
+.readout strong,#quote-total {font-variant-numeric:tabular-nums;letter-spacing:-.065em;}
+.meter span {background:var(--accent);}
+.service {padding-block:14px;}
+.service input {accent-color:var(--accent);}
+#app-search {max-width:none;}
+.app-benchmark {padding:18px;border:1px solid var(--border);border-radius:12px;}
+.app-benchmark:not([open]) summary {margin:0;}
+.guide-slide {gap:clamp(20px,4vw,52px);}
+.guide-slide h3 {font-size:clamp(22px,3vw,36px);line-height:1.12;}
+.carousel-controls {border-top:1px solid var(--border);margin-top:22px;padding-top:16px;}
+.program-links li {padding:15px 0;}
+.site-footer {margin-top:40px;padding-bottom:80px;}
+dialog::backdrop {background:#050e0bbd;}
+#secreto .panel {border-style:dashed;}
+@media(max-width:760px) {
+  .presentation-hero,.intro {grid-template-columns:1fr;}
+  .presentation-hero img,.workspace-photo {aspect-ratio:2.6;}
+  .tool-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+  .tool-tabs button {padding:8px 4px;font-size:.92em;align-items:center;}
+  .shell {width:calc(100% - 28px);}
+  .top {flex-wrap:wrap;padding:12px 0;}
+}
+@media(max-width:600px) {
+  #login-dialog:not([hidden]) {grid-template-columns:minmax(0,1fr);max-width:420px;}
+  .entrance-photo {height:clamp(80px,17vh,145px);background-position:center 55%;}
+  .entrance-form {padding:24px;}
+  .home-secondary {margin-left:0;padding:7px;}
+  .tool-tabs {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .guide-slide {grid-template-columns:1fr;}
+  .fields {grid-template-columns:1fr;}
+}

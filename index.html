@@ -6,29 +6,7 @@
 <meta name="description" content="Conheça o FrameLab, projeto acadêmico sobre desempenho, upgrades e manutenção de PCs.">
 <title>Conheça o FrameLab</title>
 <link rel="stylesheet" href="style.css?v=login-3">
-<style>
-/* A entrada ocupa a área disponível e permite rolar em telas baixas. */
-.presentation:has(#login-dialog:not([hidden])) {
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  background: linear-gradient(110deg, #090e20eb, #121832dd), url("guia-fps.webp") center / cover;
-}
-#login-dialog {
-  align-self: center;
-  width: min(430px, calc(100% - 32px));
-  max-height: none;
-  margin: 24px auto;
-  padding: clamp(22px, 4vw, 36px);
-  box-shadow: 0 18px 60px #03071566;
-}
-#login-title { font-size: clamp(26px, 4vw, 36px); line-height: 1.1; }
-#login-dialog .hint { font-size: 15px; margin-bottom: 20px; }
-#login-form input { min-height: 44px; }
-#login-visibility { margin-top: 6px; padding: 8px 0; border: 0; color: var(--accent); }
-#login-form button[type="submit"] { justify-content: center; min-height: 46px; margin-top: 14px; }
-#demo-session-error:empty { display: none; }
-</style>
+<link rel="stylesheet" href="design.css?v=1">
 </head>
 <body class="presentation">
 <header><div class="shell top"><a class="logo" href="index.html"><span class="mark" aria-hidden="true">◈</span> Frame<span>Lab</span></a></div></header>
@@ -55,15 +33,17 @@
 <footer>© 2026 Mateus Vinicius Ribeiro Leite · FrameLab</footer>
 </main>
 <main id="login-dialog" class="panel" aria-labelledby="login-title">
+<div class="entrance-photo" aria-hidden="true"></div>
+<div class="entrance-form">
 <h1 id="login-title">Entre no FrameLab</h1>
-<p class="hint">Login demonstrativo. Use um e-mail de exemplo e uma senha fictícia com pelo menos 6 caracteres.</p>
+<p class="hint">Para acessar o projeto, use um e-mail de exemplo e uma senha fictícia de pelo menos 6 caracteres.</p>
 <form id="login-form" class="link-form">
 <label>E-mail<input id="login-email" type="email" placeholder="aluno@exemplo.com" autocomplete="off" required></label>
 <label>Senha<input id="login-password" type="password" minlength="6" autocomplete="off" required></label>
 <button id="login-visibility" type="button" aria-pressed="false">Mostrar senha</button>
-<button type="submit">Entrar na demonstração</button>
+<button type="submit">Entrar na demonstração <span aria-hidden="true">→</span></button>
 <p id="demo-session-error" role="status"></p>
-</form></main>
+</form></div></main>
 <script src="login.js?v=2" defer></script>
 </body>
 </html>
